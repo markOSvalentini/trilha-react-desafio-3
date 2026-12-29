@@ -16,6 +16,10 @@ export const Row = styled.div`
     display:flex;
     flex-direction: row;
     align-items: center;
+
+    button + button {
+        margin-left: 16px;
+    }
 `;
 
 export const Wrapper = styled.div`
@@ -36,6 +40,8 @@ export const BuscarInputContainer = styled.div`
     margin: 0 12px;
 
     display:flex;
+    align-items: center;
+    gap: 8px;
 `
 
 export const Menu = styled.a`
@@ -63,6 +69,7 @@ export const UserPicture = styled.img`
     height: 32px;
     border-radius: 22px;
     border: 3px solid #FFFFFF;
+    margin-right: 8px;
 `
 
 export const Input = styled.input`
@@ -70,4 +77,9 @@ export const Input = styled.input`
     flex: 1;
     border: 0;
     color: #FFFFFF;
+    font-family: 'Open Sans';
+
+    &::placeholder {
+        color: #FFFFFF;
+    }
 `

@@ -1,4 +1,6 @@
 import React from 'react'
+import { FiChevronDown, FiSearch } from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
 import logo from '../../assets/logo-dio.png';
 
 import { Button } from '../Button';
@@ -6,6 +8,8 @@ import { Button } from '../Button';
 import { Container, Wrapper, BuscarInputContainer, Input, Row, Menu, MenuRight, UserPicture} from './styles';
 
 const Header = ({autenticado}) => {
+  const navigate = useNavigate();
+
   return (
     <Wrapper>
       <Container>
@@ -14,6 +18,7 @@ const Header = ({autenticado}) => {
             {autenticado ? (
               <>
                <BuscarInputContainer>
+                <FiSearch size={18} />
                 <Input placeholder='Buscar...'/>
                </BuscarInputContainer>
                 <Menu>Live Code</Menu>
@@ -23,12 +28,15 @@ const Header = ({autenticado}) => {
           </Row>
           <Row>
               {autenticado ? (
-                <UserPicture src="https://avatars.githubusercontent.com/u/45184516?v=4"/>
+                <>
+                  <UserPicture src="https://avatars.githubusercontent.com/u/45184516?v=4"/>
+                  <FiChevronDown size={18} />
+                </>
               ) : (
               <>
                 <MenuRight href="/">Home</MenuRight>
-                <Button title="Entrar" />
-                <Button title="Cadastrar" />
+                <Button title="Entrar" onClick={() => navigate('/login')} />
+                <Button title="Cadastrar" onClick={() => navigate('/cadastro')} />
               </>)}
           </Row>
       </Container>

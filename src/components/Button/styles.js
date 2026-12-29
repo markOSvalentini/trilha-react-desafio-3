@@ -2,6 +2,9 @@ import styled, {css}  from 'styled-components';
 
 export const ButtonContainer = styled.button`
     background: #565656;
+    border: 0;
+    font-family: 'Open Sans';
+    cursor: pointer;
     border-radius: 22px;
     position: relative;
 
